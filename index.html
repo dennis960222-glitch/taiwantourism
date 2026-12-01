@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b3b">
+  <title>島嶼漫遊｜台灣 3D 觀光地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="島嶼漫遊首頁">
+        <span class="brand-mark">島</span>
+        <span><b>島嶼漫遊</b><small>TAIWAN 3D EXPLORER</small></span>
+      </a>
+      <nav class="top-nav"><a class="active" href="#explore">探索地圖</a><a href="#planner">行程規劃</a><a href="#about">關於專題</a></nav>
+      <button class="mobile-menu" id="mobileMenu" aria-label="開啟選單">☰</button>
+    </header>
+
+    <main>
+      <section class="hero" id="explore">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> DISCOVER TAIWAN</div>
+          <h1>用全新視角，<br><em>探索台灣。</em></h1>
+          <p>旋轉地圖、發現景點，從山海風景到城市日常，開始你的島嶼旅行。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#map-section">開始探索 <span>↘</span></a>
+            <span class="hint">拖曳旋轉・滾輪縮放</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><strong>04</strong><span>精選區域</span></div>
+          <div><strong>08</strong><span>特色景點</span></div>
+          <div><strong>01</strong><span>座島嶼</span></div>
+        </div>
+        <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      </section>
+
+      <section class="map-layout" id="map-section">
+        <aside class="side-panel">
+          <div class="section-kicker">INTERACTIVE MAP</div>
+          <h2>台灣景點地圖</h2>
+          <p class="muted">選擇地區或景點，看看台灣各地的精彩。</p>
+          <label class="field-label" for="regionFilter">探索地區</label>
+          <select id="regionFilter" class="select-field">
+            <option value="全部">全部地區</option><option>北部</option><option>中部</option><option>南部</option><option>東部</option>
+          </select>
+          <label class="field-label" for="searchInput">搜尋景點</label>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="輸入景點名稱…"></div>
+          <div class="list-heading"><b>熱門景點</b><span id="resultCount">08 個景點</span></div>
+          <div id="spotList" class="spot-list"></div>
+          <div class="map-tip"><span>✦</span><p>小提醒：拖曳地圖可旋轉視角，滾動滑鼠可調整遠近。</p></div>
+        </aside>
+
+        <div class="map-card">
+          <div class="map-toolbar">
+            <div><span class="live-dot"></span> 3D ISLAND VIEW <small>LOW-POLY STYLE</small></div>
+            <div class="map-controls"><button id="resetView" title="重設視角">⟲ <span>重設</span></button><button id="toggleLabels" title="切換標籤">⌖ <span>標籤</span></button></div>
+          </div>
+          <div id="threeMap" class="three-map">
+            <div class="map-loading" id="mapLoading">正在載入 3D 地圖…</div>
+            <div class="map-compass">N <span>↑</span></div>
+            <div class="map-caption"><b>TAIWAN</b><span>FORMOSA · 23.7°N 120.9°E</span></div>
+          </div>
+          <div class="map-footer"><span><i class="legend-pin"></i> 景點位置</span><span><i class="legend-land"></i> 立體島嶼模型</span><span class="footer-note">示意地形・非導航用途</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section" id="detailSection">
+        <div class="detail-heading"><div><div class="section-kicker">SPOTLIGHT</div><h2>景點介紹</h2></div><span class="detail-index" id="detailIndex">01 / 08</span></div>
+        <div class="detail-card">
+          <div class="detail-art" id="detailArt"><div class="art-sun"></div><div class="art-mountain m1"></div><div class="art-mountain m2"></div><div class="art-water"></div><span class="art-tag" id="detailTag">北部・城市風景</span></div>
+          <div class="detail-copy"><div class="detail-region" id="detailRegion">北部 TAIPEI</div><h3 id="detailName">台北 101</h3><p id="detailDescription">從城市高處欣賞台北天際線，感受繁華都會與山景交織的風貌。</p><div class="detail-meta"><span>✦ 精選景點</span><span id="detailCategory">城市地標</span></div><button class="text-btn" id="addToTrip">＋ 加入我的行程</button></div>
+        </div>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="planner-intro"><div class="section-kicker">YOUR JOURNEY</div><h2>規劃一趟<br><em>島嶼小旅行。</em></h2><p>把喜歡的景點加入行程，建立自己的旅遊清單。</p></div>
+        <div class="planner-card"><div class="planner-top"><div><b>我的旅遊清單</b><small>MY TRAVEL PLAN</small></div><button id="clearTrip" class="clear-btn">清空清單</button></div><div id="tripList" class="trip-list"><div class="empty-trip">還沒有加入景點，從上方挑選一個喜歡的地方吧！</div></div><div class="planner-bottom"><span id="tripCount">0 個景點</span><button id="copyTrip" class="primary-btn small-btn">複製行程 <span>↗</span></button></div></div>
+      </section>
+
+      <section class="about-section" id="about"><div class="about-icon">✳</div><div><div class="section-kicker">ABOUT THIS PROJECT</div><h2>讓地圖，成為旅行的起點。</h2><p>本網站以台灣觀光為主題，結合低多邊形 3D 視覺風格與景點資訊，提供地區篩選、景點介紹及個人行程清單等互動功能。</p></div></section>
+    </main>
+    <footer><span>© 2026 島嶼漫遊 TAIWAN 3D EXPLORER</span><span>DESIGNED FOR EXPLORATION <b>✦</b></span></footer>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
